@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Jeaa ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:linear-gradient(135deg,#000000,#200020,#400040);
+overflow:hidden;height:100vh;display:flex;
+justify-content:center;align-items:center;font-family:Arial,sans-serif;
+}
+.container{text-align:center;position:relative;z-index:10}
+.heart{font-size:150px;color:#ff1744;animation:pulse 1.5s infinite}
+.message{
+margin-top:20px;color:white;font-size:32px;font-weight:bold;
+text-shadow:0 0 15px #ff66b2;animation:fade 2s ease-in-out infinite alternate;
+max-width:900px;padding:0 20px;
+}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes fade{from{opacity:.7}to{opacity:1}}
+.falling-heart{position:absolute;top:-50px;color:#ff4d6d;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+.star{position:absolute;color:white;animation:twinkle 2s infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.music-btn{margin-top:20px;padding:12px 24px;border:none;border-radius:25px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="heart">❤️</div>
+<div class="message">
+Jeaa ❤️<br><br>
+Gek kito metu lagi yok,<br>
+soalnyo aku wongnyo kangenan nian smo Jeaa 💕
+</div>
+<button class="music-btn" onclick="playMusic()">🎵 Putar Lagu</button>
+</div>
+
+<audio id="musik" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic(){document.getElementById("musik").play();}
+for(let i=0;i<100;i++){
+let star=document.createElement('div');
+star.classList.add('star');
+star.innerHTML='✦';
+star.style.left=Math.random()*100+'vw';
+star.style.top=Math.random()*100+'vh';
+document.body.appendChild(star);
+}
+function createHeart(){
+let heart=document.createElement('div');
+heart.classList.add('falling-heart');
+heart.innerHTML='❤️';
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=(15+Math.random()*30)+'px';
+heart.style.animationDuration=(3+Math.random()*5)+'s';
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,250);
+</script>
+</body>
+</html>
